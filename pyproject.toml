@@ -1,0 +1,103 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-taskops-v1"
+version = "1.0.0"
+description = "AI Task Operations Pipeline v1 - Agentic remediation with deterministic batch processing"
+requires-python = ">=3.9"
+dependencies = [
+    "pydantic>=2.13",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.1.0",
+    "pyright>=1.1.300",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+exclude = [
+    ".venv",
+    "venv",
+    "__pycache__",
+    ".pytest_cache",
+    ".git",
+    "build",
+    "dist",
+]
+
+[tool.ruff.lint]
+extend-select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # pyflakes
+    "I",      # isort (import sorting)
+    "C",      # flake8-comprehensions
+    "B",      # flake8-bugbear
+    "UP",     # pyupgrade
+]
+ignore = [
+    "E501",   # line-too-long (handled by formatter)
+    "UP045",  # Use `X | None` - Python 3.9 doesn't support `|` syntax; requires Optional[]
+    "UP007",  # Use `X | Y` - Python 3.9 doesn't support `|` syntax; requires Union[]
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+force-single-line = false
+combine-as-imports = true
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+    "F841",    # unused variable in tests
+    "DTZ001",  # naive datetime in tests (intentional for validation tests)
+    "DTZ005",  # naive datetime.now() in tests (intentional for validation tests)
+    "B017",    # blind exception catch (intentional for exception type tests)
+]
+"test_*.py" = [
+    "B017",    # blind exception catch (intentional for exception type tests)
+]
+"__init__.py" = ["F401", "F403"]  # unused imports, undefined names
+"src/integrations/notion/adapter.py" = [
+    "C901",    # function complexity - _validate_and_convert_record requires schema mapping; refactor requires arch changes
+]
+"src/validation/post_validator.py" = [
+    "C901",    # function complexity - _validate_guardrails checks multiple conditions; refactor requires arch changes
+]
+
+[tool.pyright]
+include = ["src"]
+exclude = [".venv", "venv", "__pycache__", ".pytest_cache", "build", "dist", "tests"]
+pythonVersion = "3.9"
+typeCheckingMode = "standard"
+strict = []
+reportMissingImports = false
+reportMissingTypeStubs = false
+reportUnknownParameterType = false
+reportUnknownVariableType = false
+reportPrivateUsage = false
+reportArgumentType = false
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+filterwarnings = [
+    "ignore::DeprecationWarning:pydantic",
+]
+
+[tool.coverage.run]
+source = ["src"]
+omit = [
+    "*/tests/*",
+    "*/__main__.py",
+]

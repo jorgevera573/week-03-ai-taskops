@@ -1,0 +1,95 @@
+# Python virtual environments
+.venv/
+venv/
+ENV/
+env/
+.env
+.env.*
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Test and coverage artifacts
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.hypothesis/
+
+# IDE and editor artifacts
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+.pytype/
+
+# Ruff and type checking caches
+.ruff_cache/
+.mypy_cache/
+.pyright/
+
+# Scratchpad and temporary files (from Claude Code)
+scratchpad/
+*.tmp
+*.temp
+*.backup
+
+# Laboratory artifacts (E2E scripts, temporary testing)
+# pipeline_v2_final_e2e.py - temporary E2E test script
+# pipeline_v2_real.py - temporary E2E test script
+# Note: These may be removed after laboratory phase completes
+
+# Local logs and runtime state
+*.log
+*.pid
+*.seed
+
+# Credentials and secrets (NEVER commit)
+credentials.json
+secrets.json
+*.pem
+*.key
+
+# Local CI/CD and build artifacts
+.github/cache/
+.runner/
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Keep versioned
+!.github/workflows/
+!pyproject.toml
+!src/
+!tests/
+!.claude/agents/
+
+# Local execution evidence
+final_e2e_report.txt
+test_results.txt
